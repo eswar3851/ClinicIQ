@@ -1,0 +1,56 @@
+<div class="space-y-6">
+  <h1 class="text-3xl font-bold text-gray-900">Lab Reports</h1>
+
+  <div class="card p-6">
+    <table class="min-w-full">
+      <thead>
+        <tr class="border-b">
+          <th class="text-left p-3 font-semibold">Patient</th>
+          <th class="text-left p-3 font-semibold">Type</th>
+          <th class="text-left p-3 font-semibold">Date</th>
+          <th class="text-left p-3 font-semibold">Status</th>
+          <th class="text-left p-3 font-semibold">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let report of labReports" class="border-b hover:bg-gray-50">
+          <td class="p-3">{{ report.patientName }}</td>
+          <td class="p-3">{{ report.type }}</td>
+          <td class="p-3">{{ report.date }}</td>
+          <td class="p-3">
+            <span [class]="getStatusClass(report.status)">
+              {{ report.status }}
+            </span>
+          </td>
+          <td class="p-3">
+            <button (click)="viewReport(report)" class="btn btn-sm btn-secondary mr-2">View</button>
+            <button (click)="deleteReport(report.id)" class="btn btn-sm bg-red-500 text-white">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- View Modal -->
+  <div *ngIf="selectedReport" class="modal" (click)="closeModal()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+      <h2 class="text-xl font-bold mb-4">Lab Report Details</h2>
+      <div class="space-y-3">
+        <p><strong>Patient:</strong> {{ selectedReport.patientName }}</p>
+        <p><strong>Type:</strong> {{ selectedReport.type }}</p>
+        <p><strong>Date:</strong> {{ selectedReport.date }}</p>
+        <p><strong>Status:</strong> {{ selectedReport.status }}</p>
+        <div *ngIf="selectedReport.results">
+          <strong>Results:</strong>
+          <pre class="mt-2 p-3 bg-gray-100 rounded">{{ formatResults(selectedReport.results) }}</pre>
+        </div>
+        <div *ngIf="selectedReport.notes">
+          <strong>Notes:</strong>
+          <p class="mt-1">{{ selectedReport.notes }}</p>
+        </div>
+      </div>
+      <button (click)="closeModal()" class="btn btn-primary mt-6">Close</button>
+    </div>
+  </div>
+</div>
+

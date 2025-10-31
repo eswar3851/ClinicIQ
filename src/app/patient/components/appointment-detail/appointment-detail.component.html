@@ -1,0 +1,49 @@
+<div class="max-w-4xl mx-auto space-y-6">
+  <button (click)="goBack()" class="btn btn-secondary">← Back</button>
+
+  <div *ngIf="appointment" class="card p-6">
+    <h1 class="text-3xl font-bold mb-6">Appointment Details</h1>
+
+    <div class="space-y-4">
+      <div>
+        <h3 class="font-semibold text-gray-700">Doctor</h3>
+        <p class="text-lg">{{ appointment.doctorName }}</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-700">Date & Time</h3>
+        <p class="text-lg">{{ appointment.date }} at {{ appointment.time }}</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-700">Type</h3>
+        <p class="text-lg">{{ appointment.type }}</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-700">Status</h3>
+        <p class="text-lg">{{ appointment.status }}</p>
+      </div>
+      <div *ngIf="appointment.notes">
+        <h3 class="font-semibold text-gray-700">Notes</h3>
+        <p>{{ appointment.notes }}</p>
+      </div>
+
+      <div *ngIf="appointment.prescriptions && appointment.prescriptions.length > 0" class="mt-6">
+        <h3 class="text-xl font-semibold mb-3">Prescriptions</h3>
+        <div *ngFor="let prescription of appointment.prescriptions" class="p-4 bg-blue-50 rounded-lg mb-2">
+          <p class="font-medium">{{ prescription.medication }}</p>
+          <p class="text-sm text-gray-600">{{ prescription.dosage }} - {{ prescription.frequency }}</p>
+          <p class="text-sm text-gray-600">Duration: {{ prescription.duration }}</p>
+          <p class="text-sm text-gray-600 mt-1">{{ prescription.instructions }}</p>
+        </div>
+      </div>
+
+      <div *ngIf="appointment.labReports && appointment.labReports.length > 0" class="mt-6">
+        <h3 class="text-xl font-semibold mb-3">Related Lab Reports</h3>
+        <div *ngFor="let reportId of appointment.labReports" class="p-4 bg-gray-50 rounded-lg mb-2">
+          <p>Lab Report ID: {{ reportId }}</p>
+          <button routerLink="/patient/lab-reports" class="btn btn-sm btn-secondary mt-2">View Reports</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

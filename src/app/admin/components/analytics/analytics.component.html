@@ -1,0 +1,49 @@
+<div class="space-y-6">
+  <h1 class="text-3xl font-bold text-gray-900">Analytics Dashboard</h1>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Appointments by Type -->
+    <div class="card p-6">
+      <h2 class="text-xl font-semibold mb-4">Appointments by Type</h2>
+      <div class="h-64">
+        <canvas baseChart
+          [data]="typeChartData"
+          [type]="typeChartType"
+          [options]="chartOptions">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- Daily Visits -->
+    <div class="card p-6">
+      <h2 class="text-xl font-semibold mb-4">Daily Visits (Last 7 Days)</h2>
+      <div class="h-64">
+        <canvas baseChart
+          [data]="dailyChartData"
+          [type]="dailyChartType"
+          [options]="chartOptions">
+        </canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Revenue Stats -->
+  <div class="card p-6">
+    <h2 class="text-xl font-semibold mb-4">Revenue Overview</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="p-4 bg-blue-50 rounded-lg">
+        <p class="text-sm text-gray-600">Today</p>
+        <p class="text-2xl font-bold text-primary-600">${{ formatCurrency(analytics?.revenue?.today || 0) }}</p>
+      </div>
+      <div class="p-4 bg-green-50 rounded-lg">
+        <p class="text-sm text-gray-600">This Month</p>
+        <p class="text-2xl font-bold text-green-600">${{ formatCurrency(analytics?.revenue?.thisMonth || 0) }}</p>
+      </div>
+      <div class="p-4 bg-purple-50 rounded-lg">
+        <p class="text-sm text-gray-600">This Year</p>
+        <p class="text-2xl font-bold text-purple-600">${{ formatCurrency(analytics?.revenue?.thisYear || 0) }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+

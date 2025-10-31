@@ -1,0 +1,75 @@
+<div class="min-h-screen flex items-center justify-center p-4" style="background-color: var(--color-bg);">
+  <div class="max-w-md w-full card p-8 shadow-lg">
+    <h1 class="text-3xl font-bold text-center mb-2 text-primary-600">ClinicIQ</h1>
+    <p class="text-center text-gray-600 mb-8">AI-Driven Healthcare Dashboard</p>
+    
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm" aria-label="Login form">
+      <div class="mb-6">
+        <label for="role" class="block mb-2 text-sm font-medium">Role</label>
+        <select
+          id="role"
+          name="role"
+          [(ngModel)]="role"
+          required
+          aria-required="true"
+          class="input"
+        >
+          <option value="admin">Admin</option>
+          <option value="patient">Patient</option>
+        </select>
+      </div>
+
+      <div class="mb-6">
+        <label for="email" class="block mb-2 text-sm font-medium">Email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          aria-required="true"
+          class="input"
+          placeholder="Enter your email"
+          autocomplete="email"
+        />
+      </div>
+
+      <div class="mb-6">
+        <label for="password" class="block mb-2 text-sm font-medium">Password</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          aria-required="true"
+          class="input"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+        />
+      </div>
+
+      <div *ngIf="error" class="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded" role="alert">
+        {{ error }}
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="loading || !loginForm.valid"
+        class="btn btn-primary w-full"
+        [class.opacity-50]="loading || !loginForm.valid"
+        [class.cursor-not-allowed]="loading || !loginForm.valid"
+      >
+        <span *ngIf="!loading">Login</span>
+        <span *ngIf="loading">Logging in...</span>
+      </button>
+    </form>
+
+    <div class="mt-8 p-4 bg-blue-50 rounded-lg text-sm">
+      <p class="font-semibold mb-2">Demo Credentials:</p>
+      <p><strong>Admin:</strong> admin@cliniciq.com / admin123</p>
+      <p><strong>Patient:</strong> patient@cliniciq.com / patient123</p>
+    </div>
+  </div>
+</div>
+

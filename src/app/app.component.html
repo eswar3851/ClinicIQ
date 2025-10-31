@@ -1,0 +1,30 @@
+<div class="min-h-screen" style="background-color: var(--color-bg);">
+  <header class="p-4 shadow card" role="banner">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <h1 class="text-xl font-bold text-primary-600">ClinicIQ</h1>
+        <nav aria-label="Main navigation" class="hidden md:flex items-center space-x-4">
+          <a routerLink="/" 
+             class="text-sm text-gray-600 hover:text-primary-600 transition-colors"
+             aria-label="Home">Home</a>
+          <a routerLink="/admin" 
+             class="text-sm text-gray-600 hover:text-primary-600 transition-colors"
+             aria-label="Admin Dashboard">Admin</a>
+          <a routerLink="/patient" 
+             class="text-sm text-gray-600 hover:text-primary-600 transition-colors"
+             aria-label="Patient Portal">Patient</a>
+        </nav>
+      </div>
+      <div class="flex items-center space-x-4">
+        <app-theme-switcher></app-theme-switcher>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-7xl mx-auto p-6" role="main">
+    <router-outlet></router-outlet>
+  </main>
+  <footer class="mt-12 p-6 text-center text-sm text-gray-600" role="contentinfo">
+    <p>&copy; 2025 ClinicIQ. All rights reserved.</p>
+  </footer>
+</div>
+

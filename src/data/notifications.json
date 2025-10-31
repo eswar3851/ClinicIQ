@@ -1,0 +1,54 @@
+[
+  {
+    "id": "1",
+    "type": "appointment",
+    "title": "New Appointment Scheduled",
+    "message": "John Doe has scheduled a checkup appointment for November 5, 2025 at 9:00 AM",
+    "date": "2025-10-29T10:00:00Z",
+    "read": false,
+    "recipientType": "admin",
+    "actionUrl": "/admin/appointments"
+  },
+  {
+    "id": "2",
+    "type": "lab-report",
+    "title": "Lab Report Available",
+    "message": "Blood test results for John Doe are now available",
+    "date": "2025-10-29T08:30:00Z",
+    "read": false,
+    "recipientType": "admin",
+    "actionUrl": "/admin/lab-reports"
+  },
+  {
+    "id": "3",
+    "type": "reminder",
+    "title": "Appointment Reminder",
+    "message": "You have an appointment with Dr. Sarah Wilson on November 5, 2025 at 9:00 AM",
+    "date": "2025-11-04T09:00:00Z",
+    "read": false,
+    "recipientType": "patient",
+    "recipientId": "1",
+    "actionUrl": "/patient/appointments"
+  },
+  {
+    "id": "4",
+    "type": "lab-report",
+    "title": "Your Lab Results are Ready",
+    "message": "Your blood test results from October 28, 2025 are now available",
+    "date": "2025-10-29T08:35:00Z",
+    "read": false,
+    "recipientType": "patient",
+    "recipientId": "1",
+    "actionUrl": "/patient/lab-reports"
+  },
+  {
+    "id": "5",
+    "type": "system",
+    "title": "System Maintenance",
+    "message": "Scheduled maintenance will occur on November 15, 2025 from 2:00 AM to 4:00 AM",
+    "date": "2025-10-28T12:00:00Z",
+    "read": true,
+    "recipientType": "all"
+  }
+]
+

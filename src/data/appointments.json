@@ -1,0 +1,99 @@
+[
+  {
+    "id": "1",
+    "patientId": "1",
+    "patientName": "John Doe",
+    "doctorName": "Dr. Sarah Wilson",
+    "date": "2025-11-05",
+    "time": "09:00",
+    "type": "Checkup",
+    "status": "Scheduled",
+    "notes": "Annual physical examination",
+    "prescriptions": [],
+    "labReports": []
+  },
+  {
+    "id": "2",
+    "patientId": "1",
+    "patientName": "John Doe",
+    "doctorName": "Dr. Sarah Wilson",
+    "date": "2025-10-28",
+    "time": "14:30",
+    "type": "Follow-up",
+    "status": "Completed",
+    "notes": "Diabetes management follow-up",
+    "prescriptions": [
+      {
+        "id": "p1",
+        "medication": "Metformin",
+        "dosage": "500mg",
+        "frequency": "Twice daily",
+        "duration": "30 days",
+        "instructions": "Take with meals"
+      }
+    ],
+    "labReports": ["1"]
+  },
+  {
+    "id": "3",
+    "patientId": "2",
+    "patientName": "Jane Smith",
+    "doctorName": "Dr. Michael Chen",
+    "date": "2025-11-06",
+    "time": "10:00",
+    "type": "Consultation",
+    "status": "Scheduled",
+    "notes": "New patient consultation",
+    "prescriptions": [],
+    "labReports": []
+  },
+  {
+    "id": "4",
+    "patientId": "3",
+    "patientName": "Robert Johnson",
+    "doctorName": "Dr. Sarah Wilson",
+    "date": "2025-11-03",
+    "time": "11:30",
+    "type": "Checkup",
+    "status": "Scheduled",
+    "notes": "Routine checkup",
+    "prescriptions": [],
+    "labReports": []
+  },
+  {
+    "id": "5",
+    "patientId": "4",
+    "patientName": "Emily Davis",
+    "doctorName": "Dr. Michael Chen",
+    "date": "2025-10-30",
+    "time": "15:00",
+    "type": "Procedure",
+    "status": "Completed",
+    "notes": "Minor procedure completed successfully",
+    "prescriptions": [
+      {
+        "id": "p2",
+        "medication": "Ibuprofen",
+        "dosage": "400mg",
+        "frequency": "Every 6 hours as needed",
+        "duration": "7 days",
+        "instructions": "Take with food to reduce stomach irritation"
+      }
+    ],
+    "labReports": ["2"]
+  },
+  {
+    "id": "6",
+    "patientId": "5",
+    "patientName": "Michael Brown",
+    "doctorName": "Dr. Sarah Wilson",
+    "date": "2025-11-07",
+    "time": "09:30",
+    "type": "Follow-up",
+    "status": "Scheduled",
+    "notes": "Cholesterol monitoring",
+    "prescriptions": [],
+    "labReports": []
+  }
+]
+

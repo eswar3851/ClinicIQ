@@ -1,0 +1,50 @@
+<div class="space-y-6">
+  <div class="flex justify-between items-center">
+    <div>
+      <h1 class="text-3xl font-bold text-gray-900">Welcome, {{ userName }}!</h1>
+      <p class="text-gray-600 mt-1">Your healthcare dashboard</p>
+    </div>
+    <button routerLink="/patient/appointments" class="btn btn-primary">Book Appointment</button>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Upcoming Appointments -->
+    <div class="card p-6">
+      <h2 class="text-xl font-semibold mb-4">Upcoming Appointments</h2>
+      <div *ngIf="upcomingAppointments.length === 0" class="text-gray-500">
+        No upcoming appointments
+      </div>
+      <div *ngFor="let apt of upcomingAppointments" class="p-4 border-b last:border-0">
+        <p class="font-medium">{{ apt.doctorName }}</p>
+        <p class="text-sm text-gray-600">{{ apt.date }} at {{ apt.time }}</p>
+        <p class="text-sm text-gray-600">{{ apt.type }}</p>
+      </div>
+      <button *ngIf="upcomingAppointments.length > 0" 
+              routerLink="/patient/appointments"
+              class="btn btn-secondary w-full mt-4">
+        View All
+      </button>
+    </div>
+
+    <!-- Recent Lab Reports -->
+    <div class="card p-6">
+      <h2 class="text-xl font-semibold mb-4">Recent Lab Reports</h2>
+      <div *ngIf="recentReports.length === 0" class="text-gray-500">
+        No lab reports available
+      </div>
+      <div *ngFor="let report of recentReports" class="p-4 border-b last:border-0">
+        <p class="font-medium">{{ report.type }}</p>
+        <p class="text-sm text-gray-600">{{ report.date }}</p>
+        <span [class]="getStatusClass(report.status)" class="text-xs">
+          {{ report.status }}
+        </span>
+      </div>
+      <button *ngIf="recentReports.length > 0"
+              routerLink="/patient/lab-reports"
+              class="btn btn-secondary w-full mt-4">
+        View All
+      </button>
+    </div>
+  </div>
+</div>
+

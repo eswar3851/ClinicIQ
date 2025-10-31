@@ -1,0 +1,71 @@
+<div class="space-y-6">
+  <div class="flex justify-between items-center">
+    <h1 class="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
+    <button routerLink="/admin/booking" class="btn btn-primary">
+      + New Appointment
+    </button>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="card p-6">
+      <h3 class="text-sm font-medium text-gray-500 mb-1">Total Patients</h3>
+      <p class="text-3xl font-bold text-primary-600">{{ analytics?.totalPatients || 0 }}</p>
+    </div>
+    <div class="card p-6">
+      <h3 class="text-sm font-medium text-gray-500 mb-1">Total Appointments</h3>
+      <p class="text-3xl font-bold text-primary-600">{{ analytics?.totalAppointments || 0 }}</p>
+    </div>
+    <div class="card p-6">
+      <h3 class="text-sm font-medium text-gray-500 mb-1">Upcoming</h3>
+      <p class="text-3xl font-bold text-primary-600">{{ analytics?.upcomingAppointments || 0 }}</p>
+    </div>
+    <div class="card p-6">
+      <h3 class="text-sm font-medium text-gray-500 mb-1">Monthly Revenue</h3>
+      <p class="text-3xl font-bold text-primary-600">${{ formatCurrency(analytics?.revenue?.thisMonth || 0) }}</p>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="card p-6">
+    <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <button routerLink="/admin/booking" class="btn btn-primary text-left">
+        Book Appointment
+      </button>
+      <button routerLink="/admin/patients" class="btn btn-secondary text-left">
+        Manage Patients
+      </button>
+      <button routerLink="/admin/analytics" class="btn btn-secondary text-left">
+        View Analytics
+      </button>
+    </div>
+  </div>
+
+  <!-- Upcoming Appointments -->
+  <div class="card p-6">
+    <h2 class="text-xl font-semibold mb-4">Upcoming Appointments</h2>
+    <div *ngIf="upcomingAppointments.length === 0" class="text-gray-500 text-center py-8">
+      No upcoming appointments
+    </div>
+    <table *ngIf="upcomingAppointments.length > 0" class="min-w-full">
+      <thead>
+        <tr class="border-b">
+          <th class="text-left p-3 font-semibold">Patient</th>
+          <th class="text-left p-3 font-semibold">Date & Time</th>
+          <th class="text-left p-3 font-semibold">Type</th>
+          <th class="text-left p-3 font-semibold">Doctor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let apt of upcomingAppointments" class="border-b hover:bg-gray-50">
+          <td class="p-3">{{ apt.patientName }}</td>
+          <td class="p-3">{{ apt.date }} at {{ apt.time }}</td>
+          <td class="p-3">{{ apt.type }}</td>
+          <td class="p-3">{{ apt.doctorName }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

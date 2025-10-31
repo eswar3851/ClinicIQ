@@ -1,0 +1,47 @@
+{
+  "totalPatients": 5,
+  "totalAppointments": 45,
+  "upcomingAppointments": 12,
+  "revenue": {
+    "today": 1250.00,
+    "thisMonth": 28500.00,
+    "thisYear": 342000.00
+  },
+  "appointmentsByType": [
+    { "type": "Checkup", "count": 18 },
+    { "type": "Consultation", "count": 12 },
+    { "type": "Follow-up", "count": 10 },
+    { "type": "Procedure", "count": 4 },
+    { "type": "Emergency", "count": 1 }
+  ],
+  "appointmentsByStatus": [
+    { "status": "Scheduled", "count": 12 },
+    { "status": "Completed", "count": 30 },
+    { "status": "Cancelled", "count": 2 },
+    { "status": "No-show", "count": 1 }
+  ],
+  "dailyVisits": [
+    { "date": "2025-10-25", "count": 8 },
+    { "date": "2025-10-26", "count": 12 },
+    { "date": "2025-10-27", "count": 10 },
+    { "date": "2025-10-28", "count": 14 },
+    { "date": "2025-10-29", "count": 11 },
+    { "date": "2025-10-30", "count": 9 },
+    { "date": "2025-10-31", "count": 7 }
+  ],
+  "monthlyTrends": [
+    { "month": "January 2025", "appointments": 380, "revenue": 28500 },
+    { "month": "February 2025", "appointments": 350, "revenue": 26250 },
+    { "month": "March 2025", "appointments": 420, "revenue": 31500 },
+    { "month": "April 2025", "appointments": 390, "revenue": 29250 },
+    { "month": "May 2025", "appointments": 410, "revenue": 30750 },
+    { "month": "June 2025", "appointments": 380, "revenue": 28500 },
+    { "month": "July 2025", "appointments": 400, "revenue": 30000 },
+    { "month": "August 2025", "appointments": 420, "revenue": 31500 },
+    { "month": "September 2025", "appointments": 390, "revenue": 29250 },
+    { "month": "October 2025", "appointments": 450, "revenue": 33750 },
+    { "month": "November 2025", "appointments": 0, "revenue": 0 },
+    { "month": "December 2025", "appointments": 0, "revenue": 0 }
+  ]
+}
+

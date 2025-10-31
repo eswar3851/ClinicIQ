@@ -1,0 +1,61 @@
+[
+  {
+    "id": "1",
+    "patientId": "1",
+    "patientName": "John Doe",
+    "type": "Blood Test - Complete Metabolic Panel",
+    "date": "2025-10-28",
+    "status": "Completed",
+    "results": {
+      "Glucose": "98 mg/dL",
+      "Creatinine": "1.0 mg/dL",
+      "BUN": "18 mg/dL",
+      "ALT": "25 U/L",
+      "AST": "28 U/L"
+    },
+    "notes": "All values within normal range",
+    "fileUrl": "/reports/blood-test-john-doe-2025-10-28.pdf"
+  },
+  {
+    "id": "2",
+    "patientId": "4",
+    "patientName": "Emily Davis",
+    "type": "X-Ray - Chest",
+    "date": "2025-10-30",
+    "status": "Completed",
+    "results": {
+      "Findings": "No acute cardiopulmonary abnormalities",
+      "Impression": "Normal chest X-ray"
+    },
+    "notes": "Post-procedure imaging completed",
+    "fileUrl": "/reports/xray-emily-davis-2025-10-30.pdf"
+  },
+  {
+    "id": "3",
+    "patientId": "2",
+    "patientName": "Jane Smith",
+    "type": "Blood Test - Complete Blood Count",
+    "date": "2025-10-25",
+    "status": "Completed",
+    "results": {
+      "WBC": "6.5 x 10^3/μL",
+      "RBC": "4.5 x 10^6/μL",
+      "Hemoglobin": "13.8 g/dL",
+      "Platelets": "250 x 10^3/μL"
+    },
+    "notes": "All values normal",
+    "fileUrl": "/reports/cbc-jane-smith-2025-10-25.pdf"
+  },
+  {
+    "id": "4",
+    "patientId": "3",
+    "patientName": "Robert Johnson",
+    "type": "Urinalysis",
+    "date": "2025-11-01",
+    "status": "Pending",
+    "results": {},
+    "notes": "Awaiting results",
+    "fileUrl": null
+  }
+]
+

@@ -1,0 +1,67 @@
+<div class="space-y-6">
+  <div class="flex justify-between items-center">
+    <h1 class="text-3xl font-bold text-gray-900">My Appointments</h1>
+    <button (click)="showBookingForm = true" class="btn btn-primary">+ Book Appointment</button>
+  </div>
+
+  <!-- Booking Form -->
+  <div *ngIf="showBookingForm" class="card p-6">
+    <h2 class="text-xl font-semibold mb-4">Book New Appointment</h2>
+    <form (ngSubmit)="bookAppointment()" #bookingForm="ngForm">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block mb-2 font-medium">Doctor *</label>
+          <input type="text" [(ngModel)]="newAppointment.doctorName" name="doctorName" required class="input" />
+        </div>
+        <div>
+          <label class="block mb-2 font-medium">Date *</label>
+          <input type="date" [(ngModel)]="newAppointment.date" name="date" required [min]="minDate" class="input" />
+        </div>
+        <div>
+          <label class="block mb-2 font-medium">Time *</label>
+          <select [(ngModel)]="newAppointment.time" name="time" required class="input">
+            <option *ngFor="let time of timeSlots" [value]="time">{{ time }}</option>
+          </select>
+        </div>
+        <div>
+          <label class="block mb-2 font-medium">Type *</label>
+          <select [(ngModel)]="newAppointment.type" name="type" required class="input">
+            <option value="Checkup">Checkup</option>
+            <option value="Consultation">Consultation</option>
+            <option value="Follow-up">Follow-up</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-4 flex gap-4">
+        <button type="submit" class="btn btn-primary">Book</button>
+        <button type="button" (click)="showBookingForm = false" class="btn btn-secondary">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Appointments List -->
+  <div class="card p-6">
+    <div class="space-y-4">
+      <div *ngFor="let appointment of appointments" 
+           class="p-4 border rounded-lg hover:shadow-md transition-shadow">
+        <div class="flex justify-between items-start">
+          <div class="flex-1">
+            <h3 class="font-semibold">{{ appointment.doctorName }}</h3>
+            <p class="text-gray-600 mt-1">{{ appointment.date }} at {{ appointment.time }}</p>
+            <p class="text-sm text-gray-500">{{ appointment.type }} - {{ appointment.status }}</p>
+          </div>
+          <div class="flex gap-2">
+            <button [routerLink]="['/patient/appointments', appointment.id]" 
+                    class="btn btn-sm btn-secondary">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="appointments.length === 0" class="text-center py-8 text-gray-500">
+        No appointments found
+      </div>
+    </div>
+  </div>
+</div>
+

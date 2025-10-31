@@ -1,0 +1,78 @@
+[
+  {
+    "id": "1",
+    "name": "John Doe",
+    "email": "patient@cliniciq.com",
+    "phone": "555-0101",
+    "dob": "1985-05-15",
+    "address": "123 Main St, City, State 12345",
+    "emergencyContact": {
+      "name": "Jane Doe",
+      "phone": "555-0102",
+      "relationship": "Spouse"
+    },
+    "medicalHistory": ["Hypertension", "Type 2 Diabetes"],
+    "allergies": ["Penicillin"]
+  },
+  {
+    "id": "2",
+    "name": "Jane Smith",
+    "email": "jane.smith@example.com",
+    "phone": "555-0201",
+    "dob": "1990-08-20",
+    "address": "456 Oak Ave, City, State 12345",
+    "emergencyContact": {
+      "name": "John Smith",
+      "phone": "555-0202",
+      "relationship": "Spouse"
+    },
+    "medicalHistory": ["Asthma"],
+    "allergies": []
+  },
+  {
+    "id": "3",
+    "name": "Robert Johnson",
+    "email": "robert.j@example.com",
+    "phone": "555-0301",
+    "dob": "1978-12-10",
+    "address": "789 Elm St, City, State 12345",
+    "emergencyContact": {
+      "name": "Mary Johnson",
+      "phone": "555-0302",
+      "relationship": "Wife"
+    },
+    "medicalHistory": [],
+    "allergies": ["Latex"]
+  },
+  {
+    "id": "4",
+    "name": "Emily Davis",
+    "email": "emily.d@example.com",
+    "phone": "555-0401",
+    "dob": "1992-03-25",
+    "address": "321 Pine Rd, City, State 12345",
+    "emergencyContact": {
+      "name": "Michael Davis",
+      "phone": "555-0402",
+      "relationship": "Brother"
+    },
+    "medicalHistory": ["Migraine"],
+    "allergies": ["Shellfish"]
+  },
+  {
+    "id": "5",
+    "name": "Michael Brown",
+    "email": "michael.b@example.com",
+    "phone": "555-0501",
+    "dob": "1988-07-30",
+    "address": "654 Maple Dr, City, State 12345",
+    "emergencyContact": {
+      "name": "Sarah Brown",
+      "phone": "555-0502",
+      "relationship": "Mother"
+    },
+    "medicalHistory": ["High Cholesterol"],
+    "allergies": []
+  }
+]
+
