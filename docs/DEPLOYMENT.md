@@ -28,6 +28,8 @@
    vercel
    \`\`\`
 
+> **Live Demo:** https://clinic-iq.vercel.app/
+
 ## Netlify Deployment
 
 1. **Build Configuration**
@@ -86,4 +88,3 @@ ENVIRONMENT=production
 - Enable lazy loading (already implemented)
 - Optimize images
 - Use production build with optimizations enabled
-
