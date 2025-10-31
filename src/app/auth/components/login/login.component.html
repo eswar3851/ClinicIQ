@@ -5,21 +5,6 @@
     
     <form (ngSubmit)="onSubmit()" #loginForm="ngForm" aria-label="Login form">
       <div class="mb-6">
-        <label for="role" class="block mb-2 text-sm font-medium">Role</label>
-        <select
-          id="role"
-          name="role"
-          [(ngModel)]="role"
-          required
-          aria-required="true"
-          class="input"
-        >
-          <option value="admin">Admin</option>
-          <option value="patient">Patient</option>
-        </select>
-      </div>
-
-      <div class="mb-6">
         <label for="email" class="block mb-2 text-sm font-medium">Email</label>
         <input
           id="email"
@@ -65,11 +50,24 @@
       </button>
     </form>
 
-    <div class="mt-8 p-4 bg-blue-50 rounded-lg text-sm">
-      <p class="font-semibold mb-2">Demo Credentials:</p>
-      <p><strong>Admin:</strong> admin@cliniciq.com / admin123</p>
-      <p><strong>Patient:</strong> patient@cliniciq.com / patient123</p>
+    <div class="mt-8 space-y-4">
+      <p class="text-center text-sm text-gray-600">Or try with demo credentials</p>
+      <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-md">
+        <div>
+          <p class="text-sm font-medium text-gray-900 dark:text-white">Admin: admin@cliniciq.com / admin123</p>
+        </div>
+        <button (click)="tryCredentials('admin@cliniciq.com', 'admin123')" class="btn btn-secondary btn-sm">
+          Try me
+        </button>
+      </div>
+      <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700/50 rounded-md">
+        <div>
+          <p class="text-sm font-medium text-gray-900 dark:text-white">Patient: patient@cliniciq.com / patient123</p>
+        </div>
+        <button (click)="tryCredentials('patient@cliniciq.com', 'patient123')" class="btn btn-secondary btn-sm">
+          Try me
+        </button>
+      </div>
     </div>
   </div>
 </div>
-

@@ -12,7 +12,6 @@ import { AuthService } from '../../services/auth.service';
 export class LoginComponent {
   email = '';
   password = '';
-  role: 'admin' | 'patient' = 'admin';
   loading = false;
   error = '';
 
@@ -38,5 +37,10 @@ export class LoginComponent {
       }
     });
   }
-}
 
+  tryCredentials(email: string, password: string): void {
+    this.email = email;
+    this.password = password;
+    this.onSubmit();
+  }
+}
